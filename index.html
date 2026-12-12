@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoxShield AI | Real-Time Voice Scam & AI Speech Defense Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Live Real-Time AI Voice Alert Toast (Triggers automatically when AI speech is detected) -->
+    <div id="aiAlertToast" class="ai-alert-toast hidden" role="alert">
+        <div class="toast-icon">🚨</div>
+        <div class="toast-body">
+            <strong>ALERT: Synthetic AI Voice Detected on Call!</strong>
+            <p id="aiAlertDetail">96.4% synthetic vocoder match. Do NOT share OTP, UPI PIN, or transfer funds.</p>
+        </div>
+        <button id="emergencyFreezeBtn" class="btn btn-danger btn-sm">Freeze UPI / Bank</button>
+        <button id="dismissAlertBtn" class="toast-close" aria-label="Dismiss">×</button>
+    </div>
+
+    <!-- Active Trial Banner -->
+    <div id="trialBanner" class="trial-banner hidden">
+        <span>🛡️ <strong>VoxShield Pro 14-Day Trial Active</strong> | License: <code id="activeLicenseKey">VX-TRIAL-2026</code></span>
+        <button id="closeBannerBtn">×</button>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <span class="logo-badge">VS</span> Vox<span>Shield</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#monitor">Live Monitor</a></li>
+                <li><a href="#features">Defense Suite</a></li>
+                <li><a href="#calculator">Savings Calculator</a></li>
+                <li><a href="#notes">Important Notes</a></li>
+                <li><a href="#meeting">Book Meeting</a></li>
+                <li><a href="#pricing">14-Day Trial</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="openLoginBtn" class="btn btn-secondary btn-sm">Sign In</button>
+                <div id="userProfileChip" class="user-chip hidden">
+                    <span id="userDisplayName">Aditya</span>
+                    <button id="logoutBtn" title="Log out">↪</button>
+                </div>
+                <button class="btn btn-primary btn-sm open-trial-btn" data-plan="Family Shield">Free Trial</button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Expanded Hero Section -->
+    <header class="hero">
+        <div class="container hero-content">
+            <div class="pill-badge">🎙️ Acoustic AI Speech & Vishing Protection Platform</div>
+            <h1>Know Instantly If an <span class="highlight-text">AI Voice Clone</span> Is Talking to You</h1>
+            <p class="hero-subtitle">
+                Real-time call monitoring that alerts you within milliseconds if a caller is using AI voice synthesis, impersonating bank officials, or pressuring you into fraudulent transfers.
+            </p>
+            <div class="hero-buttons">
+                <a href="#monitor" class="btn btn-primary btn-lg">▶ Open Live Call Monitor</a>
+                <a href="#meeting" class="btn btn-secondary btn-lg">📅 Schedule Security Setup</a>
+            </div>
+
+            <div class="hero-metrics">
+                <div class="metric-box">
+                    <h3>99.3%</h3>
+                    <p>AI Speech Detection Rate</p>
+                </div>
+                <div class="metric-box">
+                    <h3>&lt; 160ms</h3>
+                    <p>Real-Time Alert Speed</p>
+                </div>
+                <div class="metric-box">
+                    <h3>₹1.4L+</h3>
+                    <p>Avg. Annual Savings / Family</p>
+                </div>
+                <div class="metric-box">
+                    <h3>100%</h3>
+                    <p>On-Device Voice Privacy</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 1: Large Live Call Monitor with Start & Stop Buttons -->
+    <section id="monitor" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">REAL-TIME ACOUSTIC ENGINE</span>
+                <h2>Live Voice Call Monitor & AI Speech Detector</h2>
+                <p>Press <strong>Start Monitor</strong> to simulate a live incoming voice stream. VoxShield continuously scans vocal harmonics and triggers an immediate alert if an AI voice is speaking.</p>
+            </div>
+
+            <div class="monitor-shell">
+                <!-- Top Control Strip -->
+                <div class="monitor-toolbar">
+                    <div class="stream-controls">
+                        <button id="startMonitorBtn" class="btn btn-success">▶ Start Live Monitor</button>
+                        <button id="stopMonitorBtn" class="btn btn-danger" disabled>⏹ Stop Monitor</button>
+                        <span id="callTimer" class="timer-badge">00:00</span>
+                    </div>
+
+                    <div class="scenario-picker">
+                        <label for="callModeSelect">Simulated Call Feed:</label>
+                        <select id="callModeSelect" class="form-control compact-select">
+                            <option value="ai_clone">🚨 AI Voice Clone ("Urgent Relative Medical Transfer")</option>
+                            <option value="bank_scam">⚠️ Bank Impersonation ("KYC / OTP Verification Call")</option>
+                            <option value="human_safe">✅ Verified Human Caller ("Mom - Enrolled Voiceprint")</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Main Split Workspace -->
+                <div class="monitor-grid">
+                    <!-- Left: Waveform & Custom Audio/Transcript Input -->
+                    <div class="panel panel-tinted">
+                        <div class="panel-top">
+                            <h3>Live Acoustic Waveform & Input</h3>
+                            <span id="liveBadge" class="status-pill idle">● Standby</span>
+                        </div>
+
+                        <!-- Dynamic Multi-Bar Visualizer -->
+                        <div class="waveform-box" id="waveformBox">
+                            <div class="wave-bars" id="waveBars">
+                                <span></span><span></span><span></span><span></span><span></span><span></span>
+                                <span></span><span></span><span></span><span></span><span></span><span></span>
+                                <span></span><span></span><span></span><span></span><span></span><span></span>
+                                <span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <p id="waveStatusText">Click "Start Live Monitor" to begin real-time voice scanning</p>
+                        </div>
+
+                        <!-- Live Subtitles / Speech Feed -->
+                        <div class="live-caption-box">
+                            <span class="caption-label">Live Speech-to-Text Feed:</span>
+                            <p id="liveCaptionText">"Waiting for audio stream..."</p>
+                        </div>
+
+                        <!-- Custom Audio Upload or Manual Test -->
+                        <div class="custom-test-area">
+                            <label for="audioUpload">Or Upload Audio Recording (.wav / .mp3) for Instant Scan:</label>
+                            <div class="inline-upload">
+                                <input type="file" id="audioUpload" accept="audio/*" class="form-control">
+                                <button id="scanFileBtn" class="btn btn-primary btn-sm">Scan File</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Real-Time Forensics & AI Notification Status -->
+                    <div class="panel panel-tinted">
+                        <div class="panel-top">
+                            <h3>AI Speech Detection Telemetry</h3>
+                            <span id="alertStateBadge" class="status-pill idle">No Active Threat</span>
+                        </div>
+
+                        <div class="meter-group">
+                            <div class="meter-row">
+                                <span>AI Voice Synthesis Probability</span>
+                                <strong id="aiScoreText">0%</strong>
+                            </div>
+                            <div class="meter-track"><div id="aiScoreBar" class="meter-fill" style="width: 0%;"></div></div>
+                        </div>
+
+                        <div class="meter-group">
+                            <div class="meter-row">
+                                <span>Vocal Micro-Tremor Authenticity</span>
+                                <strong id="tremorText">--</strong>
+                            </div>
+                            <div class="meter-track"><div id="tremorBar" class="meter-fill" style="width: 0%;"></div></div>
+                        </div>
+
+                        <div class="meter-group">
+                            <div class="meter-row">
+                                <span>Financial Coercion / OTP Risk</span>
+                                <strong id="coercionText">0%</strong>
+                            </div>
+                            <div class="meter-track"><div id="coercionBar" class="meter-fill" style="width: 0%;"></div></div>
+                        </div>
+
+                        <div class="forensic-console">
+                            <div class="console-bar">Live Acoustic Engine Log</div>
+                            <pre id="engineLog">// System ready. Start the monitor or upload a voice clip.</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Advanced Defense Features -->
+    <section id="features" class="section section-lavender">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">COMPLETE VOICE SECURITY SUITE</span>
+                <h2>Smart Protections Built for Real-World Calls</h2>
+                <p>Going beyond basic alerts with active financial locks, duress codewords, and caller reputation lookup.</p>
+            </div>
+
+            <div class="grid-3">
+                <!-- Feature 1: Silent Duress Codeword -->
+                <div class="feature-card card-sky">
+                    <div class="feature-icon">🆘</div>
+                    <h3>Silent Duress Codeword Vault</h3>
+                    <p>Configure a secret spoken phrase. If a scammer forces you to stay on a call, saying your codeword silently alerts family members with GPS coordinates.</p>
+                    <div class="widget-box">
+                        <input type="text" id="duressPhraseInput" value="Blue Orchid" placeholder="Enter secret phrase...">
+                        <button id="armDuressBtn" class="btn btn-primary btn-sm">Arm</button>
+                    </div>
+                    <small id="duressFeedback" class="status-note">✔ Armed with phrase: "Blue Orchid"</small>
+                </div>
+
+                <!-- Feature 2: One-Click UPI & Bank Shield -->
+                <div class="feature-card card-mint">
+                    <div class="feature-icon">🏦</div>
+                    <h3>Instant UPI & NetBanking Lock</h3>
+                    <p>When an AI voice scam is detected, freeze outgoing UPI transactions for 30 minutes with one tap so panic transfers cannot go through.</p>
+                    <div class="widget-box space-between">
+                        <span id="upiLockStatus" class="lock-state unlocked">🔓 UPI Active</span>
+                        <button id="toggleUpiLockBtn" class="btn btn-secondary btn-sm">Activate Freeze</button>
+                    </div>
+                    <small class="status-note">Protects GPay, PhonePe, Paytm & Bank Apps</small>
+                </div>
+
+                <!-- Feature 3: Community AI Scam Number Lookup -->
+                <div class="feature-card card-peach">
+                    <div class="feature-icon">🔎</div>
+                    <h3>AI Caller Reputation Lookup</h3>
+                    <p>Check any unknown phone number against our crowdsourced database of reported AI voice-cloning and fake bank caller IDs.</p>
+                    <div class="widget-box">
+                        <input type="text" id="lookupPhoneInput" placeholder="e.g., +91 98210 44120">
+                        <button id="lookupPhoneBtn" class="btn btn-primary btn-sm">Check</button>
+                    </div>
+                    <small id="lookupResult" class="status-note">Enter a number to check scam reports</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Personal Savings & Fraud Protection Calculator -->
+    <section id="calculator" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">FINANCIAL PROTECTION ESTIMATOR</span>
+                <h2>How Much Can You Save Using VoxShield?</h2>
+                <p>Adjust the sliders below to calculate your household's annual voice-scam exposure and net financial savings.</p>
+            </div>
+
+            <div class="calculator-container">
+                <div class="calc-sliders">
+                    <div class="slider-item">
+                        <div class="slider-top">
+                            <label for="membersRange">Family Members Protected</label>
+                            <span id="membersBadge" class="pill-val">4 Members</span>
+                        </div>
+                        <input type="range" id="membersRange" min="1" max="15" value="4">
+                    </div>
+
+                    <div class="slider-item">
+                        <div class="slider-top">
+                            <label for="savingsRange">Average Bank / UPI Savings at Risk (₹)</label>
+                            <span id="savingsBadge" class="pill-val">₹2,00,000</span>
+                        </div>
+                        <input type="range" id="savingsRange" min="20000" max="1500000" step="10000" value="200000">
+                    </div>
+
+                    <div class="slider-item">
+                        <div class="slider-top">
+                            <label for="callsRange">Suspicious / Unknown Calls per Month</label>
+                            <span id="callsBadge" class="pill-val">30 Calls/mo</span>
+                        </div>
+                        <input type="range" id="callsRange" min="5" max="150" step="5" value="30">
+                    </div>
+
+                    <div class="calc-tip">
+                        💡 <strong>Did you know?</strong> Average Indian vishing and AI voice-clone victims lose between ₹45,000 and ₹2,40,000 per incident.
+                    </div>
+                </div>
+
+                <div class="calc-summary">
+                    <div class="summary-tile tile-warn">
+                        <span>Estimated Annual Risk Without Protection</span>
+                        <h3 id="unprotectedLossVal">₹1,32,000</h3>
+                    </div>
+                    <div class="summary-tile tile-save">
+                        <span>Estimated Money Saved with VoxShield</span>
+                        <h3 id="netSavedVal">₹1,28,690 / yr</h3>
+                        <p id="roiSubtext">After deducting ₹2,388 annual subscription cost (54x ROI)</p>
+                    </div>
+                    <button class="btn btn-primary btn-full open-trial-btn" data-plan="Family Shield">Protect My Savings — Start 14-Day Free Trial</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Important Notes & Incident Logbook -->
+    <section id="notes" class="section section-mint">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">PERSONAL SECURITY NOTEBOOK</span>
+                <h2>Important Notes & Suspicious Call Checklist</h2>
+                <p>Keep important security reminders, trusted bank manager numbers, or suspicious call notes saved safely in your browser.</p>
+            </div>
+
+            <div class="notes-layout">
+                <!-- Add New Note Form -->
+                <div class="panel">
+                    <h3>Add Important Note</h3>
+                    <form id="noteForm">
+                        <label for="noteTitle">Note Title</label>
+                        <input type="text" id="noteTitle" class="form-control" placeholder="e.g., Official Bank Branch Contact / Scam Script" required>
+
+                        <label for="noteTag">Priority Tag</label>
+                        <select id="noteTag" class="form-control">
+                            <option value="Critical Rule">🔴 Critical Safety Rule</option>
+                            <option value="Verified Contact">🟢 Verified Contact Info</option>
+                            <option value="Incident Log">🟡 Suspicious Call Log</option>
+                        </select>
+
+                        <label for="noteBody">Details</label>
+                        <textarea id="noteBody" rows="4" class="form-control" placeholder="Write important details here..." required></textarea>
+
+                        <button type="submit" class="btn btn-primary btn-full">Save Important Note</button>
+                    </form>
+                </div>
+
+                <!-- Saved Notes Grid -->
+                <div class="notes-list" id="notesList">
+                    <!-- Populated dynamically by script.js with default essential safety notes + user notes -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Book a Consultation / Demo Meeting -->
+    <section id="meeting" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">EXPERT ONBOARDING & DEMO</span>
+                <h2>Schedule a 1-on-1 Security Meeting</h2>
+                <p>Need help setting up family voiceprints, senior-citizen call protection, or bank API integration? Book a live session.</p>
+            </div>
+
+            <div class="meeting-box">
+                <form id="meetingForm" class="meeting-form">
+                    <div class="form-row">
+                        <div>
+                            <label for="meetName">Your Full Name</label>
+                            <input type="text" id="meetName" class="form-control" placeholder="Aditya Kumar Rai" required>
+                        </div>
+                        <div>
+                            <label for="meetEmail">Email Address</label>
+                            <input type="email" id="meetEmail" class="form-control" placeholder="aditya@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="meetTopic">Meeting Purpose</label>
+                            <select id="meetTopic" class="form-control">
+                                <option value="Family Voiceprint Setup">Family & Senior Citizen Setup</option>
+                                <option value="Live Hackathon / Product Demo">Live Product Architecture Demo</option>
+                                <option value="Enterprise / Banking API">Enterprise / Banking API Integration</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="meetDate">Preferred Date</label>
+                            <input type="date" id="meetDate" class="form-control" required>
+                        </div>
+                        <div>
+                            <label for="meetSlot">Time Slot (IST)</label>
+                            <select id="meetSlot" class="form-control">
+                                <option value="10:30 AM IST">10:30 AM IST</option>
+                                <option value="02:00 PM IST">02:00 PM IST</option>
+                                <option value="05:30 PM IST">05:30 PM IST</option>
+                                <option value="08:00 PM IST">08:00 PM IST</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Confirm Meeting Slot</button>
+                </form>
+
+                <!-- Meeting Confirmation Pass -->
+                <div id="meetingConfirmation" class="meeting-pass hidden">
+                    <div class="pass-badge">✅ MEETING CONFIRMED</div>
+                    <h3 id="confirmMeetTitle">Family & Senior Citizen Setup</h3>
+                    <p id="confirmMeetDetails">Scheduled for Aditya Kumar Rai on 2026-12-15 at 05:30 PM IST</p>
+                    <p class="meet-link">Meeting Link: <code>https://meet.voxshield.ai/session-8492</code></p>
+                    <button id="bookAnotherBtn" class="btn btn-secondary btn-sm">Schedule Another</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Subscription Plans with 14-Day Free Trial -->
+    <section id="pricing" class="section section-lavender">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">FLEXIBLE PLANS</span>
+                <h2>Start Your 14-Day Free Trial Today</h2>
+                <p>Full access to real-time AI speech alerts, UPI freeze protection, and duress vault. Cancel anytime.</p>
+
+                <div class="billing-switch-wrap">
+                    <span id="monthlyLbl" class="active">Monthly</span>
+                    <label class="switch">
+                        <input type="checkbox" id="planBillingToggle">
+                        <span class="slider-round"></span>
+                    </label>
+                    <span id="yearlyLbl">Yearly <span class="save-badge">Save 25%</span></span>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="pricing-card">
+                    <h3>Personal Guard</h3>
+                    <p class="plan-sub">For solo smartphone users</p>
+                    <div class="price-tag">₹<span class="amt" data-m="99" data-y="74">99</span><small>/mo</small></div>
+                    <ul>
+                        <li>✔ Real-time AI voice clone notifications</li>
+                        <li>✔ 1 Protected phone number</li>
+                        <li>✔ 3 Trusted voiceprint slots</li>
+                        <li>✔ Instant UPI emergency lock</li>
+                    </ul>
+                    <button class="btn btn-secondary btn-full open-trial-btn" data-plan="Personal Guard">Start 14-Day Free Trial</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="ribbon">Most Popular</div>
+                    <h3>Family Shield</h3>
+                    <p class="plan-sub">Complete protection for parents & home</p>
+                    <div class="price-tag">₹<span class="amt" data-m="199" data-y="149">199</span><small>/mo</small></div>
+                    <ul>
+                        <li>✔ Up to 5 family numbers protected</li>
+                        <li>✔ Silent Duress Codeword Vault</li>
+                        <li>✔ Unlimited family & bank voiceprints</li>
+                        <li>✔ Live SMS alert to family if AI speaks</li>
+                    </ul>
+                    <button class="btn btn-primary btn-full open-trial-btn" data-plan="Family Shield">Start 14-Day Free Trial</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Enterprise / Bank</h3>
+                    <p class="plan-sub">For call centers & financial institutions</p>
+                    <div class="price-tag">₹<span class="amt" data-m="999" data-y="749">999</span><small>/mo</small></div>
+                    <ul>
+                        <li>✔ Sub-160ms WebSocket Audio API</li>
+                        <li>✔ Official branch caller verification</li>
+                        <li>✔ Compliance & forensic audit logs</li>
+                        <li>✔ Priority 24/7 engineering support</li>
+                    </ul>
+                    <button class="btn btn-secondary btn-full open-trial-btn" data-plan="Enterprise / Bank">Start 14-Day Free Trial</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login / Sign Up Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h3>Sign In to VoxShield</h3>
+                <button class="close-btn" data-close="loginModal">×</button>
+            </div>
+            <form id="loginForm">
+                <label for="loginName">Display Name</label>
+                <input type="text" id="loginName" class="form-control" placeholder="Aditya Kumar Rai" required>
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" class="form-control" placeholder="aditya@example.com" required>
+                <label for="loginPass">Password</label>
+                <input type="password" id="loginPass" class="form-control" placeholder="••••••••" required>
+                <button type="submit" class="btn btn-primary btn-full">Access Security Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Free Trial Modal -->
+    <div id="trialModal" class="modal hidden">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h3>Activate 14-Day Free Trial</h3>
+                <button class="close-btn" data-close="trialModal">×</button>
+            </div>
+            <form id="trialForm">
+                <p class="modal-desc">Selected Plan: <strong id="trialPlanLabel">Family Shield</strong> (₹0 charged for 14 days)</p>
+                <label for="trialUser">Full Name</label>
+                <input type="text" id="trialUser" class="form-control" placeholder="Aditya Kumar Rai" required>
+                <label for="trialPhone">Mobile Number to Protect</label>
+                <input type="tel" id="trialPhone" class="form-control" placeholder="+91 98765 43210" required>
+                <button type="submit" class="btn btn-primary btn-full">Activate Free Trial Now</button>
+            </form>
+            <div id="trialDoneBox" class="hidden" style="text-align:center;">
+                <h4>🎉 14-Day Free Trial Activated!</h4>
+                <p style="margin:0.5rem 0; color:var(--text-muted);">Your personal activation license key:</p>
+                <div class="license-pill" id="trialKeyDisplay">VX-2026-9941</div>
+                <button class="btn btn-primary btn-full close-btn" data-close="trialModal" style="margin-top:1rem;">Start Using VoxShield</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Built-In AI Security Assistant -->
+    <div class="ai-assistant-wrapper">
+        <div id="aiChatWindow" class="ai-chat-window hidden">
+            <div class="chat-header">
+                <div>
+                    <strong>🤖 VoxShield AI Assistant</strong>
+                    <small>Online • Voice Security Advisor</small>
+                </div>
+                <button id="closeChatBtn">×</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg bot">Hi! I'm your VoxShield Security Assistant. Ask me how we detect AI voice clones, how the Duress Codeword works, or check if a call sounds suspicious!</div>
+            </div>
+            <div class="quick-prompts">
+                <button class="qp-btn" data-q="How do you detect AI voices?">How does detection work?</button>
+                <button class="qp-btn" data-q="Someone called asking for OTP">Someone asked for OTP</button>
+                <button class="qp-btn" data-q="What is the duress codeword?">Duress codeword?</button>
+            </div>
+            <form id="chatForm" class="chat-input-bar">
+                <input type="text" id="chatInput" placeholder="Ask a security question..." required>
+                <button type="submit">Send</button>
+            </form>
+        </div>
+        <button id="toggleChatBtn" class="ai-fab">💬 Ask VoxShield AI</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-inner">
+            <p>© 2026 VoxShield AI — Real-Time Voice Scam & AI Speech Defense System.</p>
+            <div class="footer-links">
+                <a href="#monitor">Live Monitor</a>
+                <a href="#calculator">Savings Calculator</a>
+                <a href="#notes">Important Notes</a>
+                <a href="#meeting">Book Meeting</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
